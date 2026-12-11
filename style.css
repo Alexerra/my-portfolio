@@ -1,0 +1,226 @@
+/* style.css */
+:root {
+  --primary: #2c3e50;
+  --accent: #3498db;
+  --light: #ecf0f1;
+  --text: #333;
+  --white: #fff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: #f9f9f9;
+}
+
+/* Шапка */
+header {
+  background: var(--primary);
+  color: var(--white);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.site-title span {
+  color: var(--accent);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: var(--accent);
+}
+
+/* Основной контент */
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin: 2rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 1.5rem 0 0.8rem;
+}
+
+p { margin-bottom: 1rem; text-align: justify; }
+
+ul, ol { margin: 1rem 0 1rem 2rem; }
+li { margin-bottom: 0.5rem; }
+
+a { color: var(--accent); }
+
+/* Карточки проектов на главной */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.project-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  transition: transform 0.2s;
+  border-left: 4px solid var(--accent);
+}
+
+.project-card:hover { transform: translateY(-4px); }
+
+.project-card h3 { margin-top: 0; }
+
+/* Hero-блок на главной */
+.hero {
+  background: linear-gradient(135deg, var(--primary), #34495e);
+  color: var(--white);
+  padding: 3rem 2rem;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  color: var(--white);
+  border-bottom-color: var(--accent);
+  font-size: 2.2rem;
+}
+
+.hero .slogan {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Таблицы */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: var(--white);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+}
+
+tr:nth-child(even) { background: #f4f6f7; }
+
+/* Оглавление реферата */
+.toc-list { list-style: none; margin-left: 0; }
+
+.toc-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed #ccc;
+  display: flex;
+  justify-content: space-between;
+}
+
+.toc-list li a { text-decoration: none; }
+
+/* Список источников */
+.source-list { list-style: none; counter-reset: src; margin-left: 0; }
+
+.source-list li {
+  counter-increment: src;
+  padding: 0.7rem 0 0.7rem 2.5rem;
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+
+.source-list li::before {
+  content: counter(src);
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+  background: var(--accent);
+  color: var(--white);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Подвал */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+  font-size: 0.9rem;
+  border-top: 1px solid #ddd;
+  margin-top: 3rem;
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  nav ul { gap: 0.8rem; }
+  h1 { font-size: 1.5rem; }
+  .hero h1 { font-size: 1.6rem; }
+}
